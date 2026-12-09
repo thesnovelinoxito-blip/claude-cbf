@@ -127,4 +127,17 @@ bool installTouchBridge() {
     JNINativeMethod methods[] = {
         {"nativeOnTouch", "(IJ)V", (void*)nativeOnTouch},
     };
-    if (env->RegisterNatives(cls, methods, 1) !=
+    if (env->RegisterNatives(cls, methods, 1) != 0) {
+        log::error("CBF: RegisterNatives fallo");
+        return false;
+    }
+
+    // 5. Instalar el listener en el hilo de UI.
+    jmethodID install = env->GetStaticMethodID(cls, "install", "(Landroid/app/Activity;)V");
+    env->CallStaticVoidMethod(cls, install, activity);
+    if (env->ExceptionCheck()) { env->ExceptionDescribe(); env->ExceptionClear(); return false; }
+
+    log::info("CBF: puente tactil instalado");
+    return true;
+}
+} // namespace cbf
