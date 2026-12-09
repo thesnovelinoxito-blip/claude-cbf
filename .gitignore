@@ -1,0 +1,6 @@
+build/
+build_java/
+.vscode/
+.idea/
+*.geode
+resources/cbf.dex

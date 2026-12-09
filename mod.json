@@ -1,0 +1,14 @@
+{
+  "geode": "6.0.0",
+  "gd": { "android": "2.2091" },
+  "id": "tunombre.my-cbf-android",
+  "name": "My Click Between Frames (Android)",
+  "version": "v0.3.0",
+  "developer": "tunombre",
+  "description": "Aplica los toques en su instante real dentro del frame. Android 32 y 64 bits.",
+  "resources": { "files": ["resources/cbf.dex"] },
+  "settings": {
+    "enabled": { "type": "bool", "default": true, "name": "Activado" },
+    "debug":   { "type": "bool", "default": false, "name": "Log de depuración" }
+  }
+}
