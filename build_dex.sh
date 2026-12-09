@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Compila java/cbf/CBFTouch.java -> resources/cbf.dex
-# Requiere: JDK 11+ y Android SDK (ANDROID_HOME o ANDROID_SDK_ROOT). En GitHub Actions ya viene.
 set -euo pipefail
 SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
 : "${SDK:?Define ANDROID_HOME}"
 
-PLATFORM="$(ls -d "$SDK"/platforms/android-*/ | sort -V | tail -1)android.jar"
+PLATFORM_DIR="$(ls -d "$SDK"/platforms/android-3[0-6]/ 2>/dev/null | sort -V | tail -1)"
+[ -z "$PLATFORM_DIR" ] && PLATFORM_DIR="$(ls -d "$SDK"/platforms/android-*/ | grep -v beta | sort -V | tail -1)"
+PLATFORM="${PLATFORM_DIR}android.jar"
 D8="$(ls -d "$SDK"/build-tools/*/ | sort -V | tail -1)d8"
 echo "android.jar: $PLATFORM"
 echo "d8: $D8"
